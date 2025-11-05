@@ -1,0 +1,16 @@
+WHITESPACE = _{ " " | "\t" }
+NEWLINE = _{ "\r\n" | "\n" }
+
+//file = { SOI ~ (section | comment | NEWLINE)* ~ EOI }
+file = { SOI ~ section* ~ EOI }
+
+comment = _{ (";" | "#") ~ (!NEWLINE ~ ANY)* ~ NEWLINE? }
+
+section = { "[" ~ name ~ "]" ~ NEWLINE* ~ (pair | comment | NEWLINE)* }
+
+pair = { key ~ WHITESPACE* ~ "=" ~ WHITESPACE* ~ value ~ NEWLINE* }
+
+name = @{ (ASCII_ALPHANUMERIC | "_" | "-")+ }
+key  = @{ (ASCII_ALPHANUMERIC | "_" | "-")+ }
+value = @{ (!NEWLINE ~ ANY)* }
+
