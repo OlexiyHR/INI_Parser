@@ -1,16 +1,32 @@
+/// This grammar defines the structure of a simple INI file with support for:
+/// - sections (`[section]`)
+/// - key-value pairs (`key = value`)
+/// - comments (starting with `;` or `#`)
+/// - blank lines and whitespace.
+///
+//A single space or tab character.
 WHITESPACE = _{ " " | "\t" }
+
+/// Line break (Windows or Unix style)
 NEWLINE = _{ "\r\n" | "\n" }
 
-//file = { SOI ~ (section | comment | NEWLINE)* ~ EOI }
-file = { SOI ~ section* ~ EOI }
+/// Whole file: may contain zero or more sections, comments, or newlines.
+file = { SOI ~ (section | comment | NEWLINE)* ~ EOI }
 
+/// Comment line: starts with `;` or `#`, and continues until the end of the line.
 comment = _{ (";" | "#") ~ (!NEWLINE ~ ANY)* ~ NEWLINE? }
 
-section = { "[" ~ name ~ "]" ~ NEWLINE* ~ (pair | comment | NEWLINE)* }
+/// Section: starts with `[name]` and may contain key-value pairs, comments, or newlines.
+section = { "[" ~ name ~ "]" ~ (NEWLINE)* ~ (pair | comment | NEWLINE)* }
 
+/// Key-value pair: `key = value`
 pair = { key ~ WHITESPACE* ~ "=" ~ WHITESPACE* ~ value ~ NEWLINE* }
 
+/// Section or key name: allows alphanumeric characters, underscores, and dashes.
 name = @{ (ASCII_ALPHANUMERIC | "_" | "-")+ }
-key  = @{ (ASCII_ALPHANUMERIC | "_" | "-")+ }
-value = @{ (!NEWLINE ~ ANY)* }
 
+/// Key name: same rules as `name`.
+key  = @{ (ASCII_ALPHANUMERIC | "_" | "-")+ }
+
+/// Value: everything until a newline (including spaces or symbols).
+value = @{ (!NEWLINE ~ ANY)* }

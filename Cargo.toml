@@ -1,8 +1,8 @@
 [package]
-name = "ini_parser"
+name = "ini_parser_hromiak"
 version = "0.1.0"
 edition = "2024"
-authors = ["Hromiak Okesii"]
+authors = ["Hromiak Oleksii"]
 description = "A parser for INI configuration files that parses sections, keys, and values into a structured format."
 license = "MIT"
 readme = "README.md"
@@ -11,7 +11,7 @@ exclude = ["target/*"]
 
 [dependencies]
 anyhow = "1.0.100"
-clap = "4.5.51"
+clap = { version = "4.5.51", features = ["derive"] }
 pest = "2.8.3"
 pest_derive = "2.8.3"
 thiserror = "2.0.17"
